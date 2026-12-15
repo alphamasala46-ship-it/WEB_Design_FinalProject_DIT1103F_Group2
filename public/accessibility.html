@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0B3126">
+  <title>Accessibility | CivicTrack SL</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="stylesheet" href="public-pages.css?v=18">
+  <script defer src="links.js"></script>
+  <script defer src="app.js?v=17"></script>
+  <script defer src="public-pages.js?v=17"></script>
+</head>
+<body data-page="accessibility">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav wrap">
+      <a class="brand" href="index.html">
+        <span class="logo"><svg viewBox="0 0 64 64" width="32" height="32" fill="none" aria-hidden="true"><path d="M16 48h32" stroke="#E8B040" stroke-width="3.2" stroke-linecap="round"/><path d="M20 44V27l12-9 12 9v17" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M27 44V34a5 5 0 0 1 10 0v10" stroke="#E8B040" stroke-width="2.8"/><path d="M32 18v-6m0 6c5.5-5.5 11-3.5 11-3.5-1.5 5-6 7.5-11 3.5Z" stroke="#62D49C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span>CivicTrack SL<small>INCLUSIVE DIGITAL COMMONS</small></span>
+      </a>
+      <button id="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span>Menu</span>
+      </button>
+      <nav id="nav" aria-label="Primary navigation"></nav>
+      <div class="nav-actions">
+        <button type="button" class="nav-access-btn" data-open-access title="Accessibility &amp; Voice tools" aria-label="Open accessibility tools">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.5"/><path d="M5 8.5h14M12 8.5v5.5m0 0-3 6m3-6 3 6"/></svg>
+          <span>Access</span>
+        </button>
+        <button id="account" type="button" class="gold">Sign in</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-about">
+        <div class="footer-brand-row">
+          <span class="logo"><svg viewBox="0 0 64 64" width="32" height="32" fill="none" aria-hidden="true"><path d="M16 48h32" stroke="#E8B040" stroke-width="3.2" stroke-linecap="round"/><path d="M20 44V27l12-9 12 9v17" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M27 44V34a5 5 0 0 1 10 0v10" stroke="#E8B040" stroke-width="2.8"/><path d="M32 18v-6m0 6c5.5-5.5 11-3.5 11-3.5-1.5 5-6 7.5-11 3.5Z" stroke="#62D49C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <strong class="footer-brand">CivicTrack SL</strong>
+        </div>
+        <p>A unified digital commons connecting citizens, farmers, students, and job seekers across Sierra Leone.</p>
+        <div class="footer-districts" aria-label="Supported communities">
+          <span>Freetown</span><span>Bo</span><span>Kenema</span><span>Makeni</span><span>Koidu</span><span>Port Loko</span>
+        </div>
+      </div>
+      <div>
+        <strong>Platform</strong>
+        <a href="about.html">About us</a>
+        <a href="services.html">All services</a>
+        <a href="market.html">Crop marketplace</a>
+        <a href="learning.html">Education &amp; WAEC</a>
+      </div>
+      <div>
+        <strong>Citizens &amp; Work</strong>
+        <a href="civic.html">Citizen services</a>
+        <a href="jobs.html">Jobs &amp; careers</a>
+        <a href="accessibility.html">Voice &amp; accessibility</a>
+        <a href="contact.html">Contact support</a>
+      </div>
+      <div>
+        <strong>Workspace</strong>
+        <a href="login.html">Sign in / Register</a>
+        <a href="dashboard.html">Personal dashboard</a>
+        <span class="footer-badge">Academic Prototype · Not an official government portal</span>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <small>CivicTrack SL · Inclusive Digital Services for Sierra Leone</small>
+      <small>Built for accessibility, clarity &amp; local opportunity</small>
+    </div>
+  </footer>
+  <dialog id="modal" aria-modal="true"></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

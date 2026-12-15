@@ -1,0 +1,58 @@
+window.CIVIC_LINKS = {
+  // Paste your application links here. Empty entries show "Link pending".
+  // Information Hub links to CivicTrack's Services page until you add a URL.
+  services: {
+    informationHub: "https://citizens.wan.gov.sl/information-hub",
+    birthCertificate: "",
+    policeClearance: "https://citizens.wan.gov.sl/service/police-clearance",
+    passport: "https://passport.slid.datahub.gov.sl/passport/start",
+    vehicleRenewal: "https://citizens.wan.gov.sl/service/vehicle-registration-renewal",
+    driversLicenceRenewal: "https://citizens.wan.gov.sl/service/drivers-license-renewal",
+    nationalYouthService: "https://citizens.wan.gov.sl/service/youth-service-registration",
+    eduPay: "https://edupay.wan.gov.sl/",
+    electricityMeter: "https://citizens.wan.gov.sl/service/electricity-meter-installation",
+    newVehicleRegistration: "https://citizens.wan.gov.sl/service/vehicle-registration-renewal",
+    temporaryVehicleRegistration: "https://citizens.wan.gov.sl/service/vehicle-registration-payments",
+    trafficFines: "https://citizens.wan.gov.sl/service/traffic-fines",
+    driversLicenceApplication: "https://citizens.wan.gov.sl/service/new-drivers-license",
+    internationalDrivingPermit: "https://citizens.wan.gov.sl/service/new-drivers-license",
+    circulationPermit: "https://citizens.wan.gov.sl/service/slrsa-circulation-permit",
+    workPermit: "https://unifiedpermit.gov.sl/Identity/Account/Login?ReturnUrl=%2FOrders%2FDetails",
+    residencePermit: "https://unifiedpermit.gov.sl/Identity/Account/Login?ReturnUrl=%2FOrders%2FDetails",
+    studentLoan: "https://citizens.wan.gov.sl/service/sierra-leone-student-loan-scheme",
+    teacherLicensing: "https://tsctmis.org/registration-and-licensing",
+    trainingProviderRegistration: "https://tsctmis.org/professional-development",
+    droneRegistration: "https://citizens.wan.gov.sl/service/drone-registration",
+    youthOrganization: "https://citizens.wan.gov.sl/service/youth-service-registration",
+    nationalYouthPortal: "https://youthportal.gov.sl/",
+    ngoRegistration: "https://ngorp.moped.gov.sl/",
+    miattaEventReservation: "https://citizens.wan.gov.sl/service/miatta-civic-center-event-reservation-application",
+    afrimoneySaps: "",
+    qmoneySaps: "",
+    orangeMoneySaps: "",
+    localContentRegistration: "https://citizens.wan.gov.sl/service/local-content-enterpreneurs-registration",
+    pharmacyLicensing: "https://otp.pharmacyboard.gov.sl/",
+    nraItas: "https://itas.nra.gov.sl/#/portalhome",
+    portExitClearance: "https://exitgate.slpha.sl/",
+    destinationInspection: "https://its.smartkorpor.com/",
+  },
+  jobs: [
+    {
+      title: "Browse job opportunities",
+      button: "Apply for job",
+      url: "https://careers.sl/",
+    },
+  ],
+  exams: [
+    {
+      title: "Private WAEC examinations",
+      button: "Apply for private WAEC",
+      url: "https://registration.waecsierra-leone.org/Register",
+    },
+    {
+      title: "WAEC results",
+      button: "Check WAEC result",
+      url: "https://www.waecsierra-leone.org/",
+    },
+  ],
+};
