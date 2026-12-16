@@ -1,63 +1,96 @@
 # CivicTrack SL
-Vanilla HTML/CSS/JavaScript frontend, Express backend, SQLite (built into Node 22.13+).
 
-## Run locally
-Install Node.js 22.13 or newer. In this folder run `npm install` then `npm start`. Open http://localhost:3000. Do not open index.html directly for backend features.
+CivicTrack SL is a civic-services prototype for Sierra Leone. Citizens can report community issues, submit birth certificate requests, and follow the status of their requests. The same portal includes a crop marketplace, learning resources, and a directory of services.
 
-Create a citizen or farmer account in the sign-in dialog. Farmer accounts can publish listings with photos; another account can place orders. Civic requests are stored locally. No sample records are seeded.
+**A complaint can be submitted immediately.** The person who reported it can add their current location later, once their device and browser can share it.
 
-To create an administrator, start once with environment variables ADMIN_EMAIL and ADMIN_PASSWORD (at least 12 characters). Example on Linux: `ADMIN_EMAIL=admin@example.com ADMIN_PASSWORD='replace-with-a-unique-password' npm start`. Sign in with that account. The admin portal can view records and update statuses. Data persists in data/portal.db. Back up this file securely.
+## Quick start
 
-This is a local prototype migration, not an official government service. Google OAuth, email verification, password reset, payments, existing Payload database migration, full CMS and farmer listing editing/deletion are not implemented. Before public deployment add HTTPS, rate limiting, privacy controls, audit logging, backups, security review and operational testing. The design is adapted from the original source, not pixel-identical. No React, Next.js, TypeScript or Tailwind is required.
+You’ll need **Node.js 22.13 or newer** and npm. Run these commands from the folder containing `package.json`.
 
-Assignment edition: dedicated HTML routes, public About/Services/Contact pages, mobile menu, and database-backed contact form. Live testing pending.
+```sh
+npm ci
+npm start
+```
 
-## Education and accessibility update
-Register as student or teacher (or other new account types). Open Education from navigation. Upload only authorized PDF files, up to 5 MB. Resources and Q&A are shared among signed-in users. No WAEC papers are bundled. The AI tutor supports Groq and OpenAI API keys. See the setup steps below. Speech features depend on browser support and may use external speech services. English only for speech in this version. New non-education roles currently share the general dashboard; specialized job/business workflows, moderation, quizzes and study planner are not implemented. Do not deploy publicly without moderation, privacy and security review. Existing data/portal.db should be backed up before replacing source files.
+Open [http://localhost:3000](http://localhost:3000) in your browser. Choose **Sign in**, create an account, and select **Civic requests** in the workspace. CivicTrack creates its SQLite database on first run. An empty request list is expected on a fresh installation.
 
-## V5 workspace update
-Dashboard navigation uses hash routes and a persistent shell. Role-specific menus hide unrelated tools. Job seekers can store private PDF documents. Edit `public/links.js` to replace all example.com links with verified application and WAEC URLs. Voice selection uses browser-installed voices; natural voices vary by device. Keep your existing data/portal.db when upgrading (back it up first). Browser and API integration tests remain necessary. Do not upload sensitive documents to a public prototype without additional security and privacy review.
+## Submit and track a complaint
 
-## V6 visual and voice update
-The dashboard uses a persistent forest-green sidebar, responsive cards, role-specific tools and existing real record counts. Public homepage branding now includes education and employment. Existing SQLite schema is retained. Back up data/portal.db before upgrading.
+1. Sign in and open **Civic requests**.
+2. Choose **complaint**, enter a subject and description, and select **Submit civic request**.
+3. Find the saved complaint under **My submitted requests**. You can check its status here or return any time to add its location.
+4. Select **Add current location** while at the place you want to report. Allow your browser to share your device’s position.
+5. When the location is saved, use **View on map** to check it.
 
-Copy `.env.example` to `.env`, enter your ElevenLabs API key and voice ID (a voice you own or have permission to use), then restart with `npm start`. Open Accessibility, select Custom natural voice, and use Preview custom voice or Read page aloud. With Custom natural voice selected, Read page aloud sends up to 1200 characters to ElevenLabs when clicked. On the first homepage visit in a tab, CivicTrack reads a short welcome and the public homepage introduction with the selected voice engine. Use Stop reading beside Accessibility to stop it. If a browser blocks autoplay, use Start reading. Device voice remains available without credentials. Custom voice quality and language support depend on your selected voice and provider. Voice requests are rate limited in memory; production deployments need stronger quotas and monitoring.
+Submitting a complaint never requires browser location permission. If location access is blocked or the device can’t determine its position, the complaint remains saved. Enable location services and site permissions, then retry from the same complaint. Browser location access requires HTTPS or localhost. A plain HTTP address on your local network generally won’t work for geolocation.
 
-Job and WAEC URLs remain in public/links.js. No live credentials or real external links are bundled. JavaScript syntax checked; browser and provider tests are still required.
+CivicTrack collects a single position when you choose to share it. Only the submitter and administrators can see the saved coordinates in CivicTrack. **View on map** opens those coordinates in Google Maps. Birth certificate requests use the same submission and status workflow without a location step.
 
-### V7 homepage fix
-Restores the hero image in normal mode and a dark readable gradient in Simple Mode. Disable Simple Mode to show photography. Hard refresh after updating.
+## What’s included
 
-## V8 design update
-Unified surfaces, visible form borders, role-specific banners, accessible contrast without global filters, and cache-busted assets. Existing backend and database schema retained.
+| Area | Features |
+| --- | --- |
+| Civic requests | Community complaints, birth certificate requests, optional location sharing, and status tracking |
+| Administration | Review users, crop listings, orders, and civic requests. Update listing, order, and request statuses. |
+| Crop marketplace | Farmer listings with photos, stock tracking, and signed-in buyer orders |
+| Learning | Shared PDF resources, bookmarks, community Q&A, and an optional AI tutor |
+| Jobs and services | Role-based service directory, job resources, and private PDF storage for job seekers |
+| Accessibility | Text-size controls, Simple Mode, device speech, and optional ElevenLabs voice |
 
-## V10 public wireframe update
-Public pages use a responsive shared design. Jobs and WAEC links are placeholders. Practice exams and ID card requests are not implemented. Existing private workspace and database retained.
+## Administrator setup
 
-## Running behind an HTTPS reverse proxy
-Set `PUBLIC_ORIGIN` to the browser-facing origin (scheme and hostname, with the port if needed). Local development works without this setting.
+Set `ADMIN_EMAIL` to an email address that has not been registered on this installation and `ADMIN_PASSWORD` to a unique password of at least 12 characters. Supply them through the server environment or your local `.env` file. Restart CivicTrack, sign in with the new account, and open **Admin portal**.
 
-## Complaint locations
+Under **Requests**, a complaint awaiting coordinates shows **Location pending**. When the submitter adds their location, reopen or refresh the admin view to see **View on map**. Civic request statuses are `submitted`, `under-review`, `ready`, and `resolved`.
 
-Sign in and open **Civic requests**. Submit your complaint, then find it under **My submitted requests** and choose **Add current location**. Allow browser location access to attach your current coordinates. If access is blocked or the location is unavailable, you can try again from the saved complaint later. Geolocation works over HTTPS or on localhost for local development.
+## Configuration
 
-The submitter and administrators can view the saved location and open it on a map. The database upgrade runs automatically and preserves existing requests. Birth certificate requests do not ask for location.
+CivicTrack runs locally with no environment variables. The start script loads `.env` when that file is present. Keep credentials in your local or hosting environment.
 
-## Voice configuration update
-Copy `.env.example` to `.env` and enter your ElevenLabs key and voice ID to enable custom voice. Device voice is the default. Once configured, custom voice is selectable in the Accessibility dock. Preserve your existing `data/` directory and `.env` credentials when upgrading.
+| Variable | Purpose |
+| --- | --- |
+| `PORT` | HTTP server port. Defaults to `3000`. |
+| `PUBLIC_ORIGIN` | Browser-facing origin when running behind an HTTPS reverse proxy, such as `https://civictrack.example.org`. |
+| `NODE_ENV` | Set to `production` for HTTPS deployments to enable secure session cookies. |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Create an administrator on startup if the address is new. |
+| `GROQ_API_KEY`, `GROQ_MODEL` | Enable the Groq tutor. The default model is `llama-3.1-8b-instant`. |
+| `OPENAI_API_KEY`, `OPENAI_MODEL` | Enable the OpenAI tutor. The default model is `gpt-4o-mini`. |
+| `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID`, `ELEVENLABS_MODEL` | Enable custom speech with a voice you have permission to use. The default model is `eleven_multilingual_v2`. |
 
-## Configure the AI tutor
+When both AI providers are configured, CivicTrack uses Groq. The tutor sends the question and recent conversation context to the configured provider. Custom speech sends the text being read to ElevenLabs. Device speech is available without an ElevenLabs key.
 
-1. For Groq, create an API key at https://console.groq.com/keys and set `GROQ_API_KEY` in the `.env` file next to `server.js`. The default model is `llama-3.1-8b-instant`. Set `GROQ_MODEL` to use a different supported model.
-2. For OpenAI, create a key at https://platform.openai.com/api-keys, set up API billing for its project, and set `OPENAI_API_KEY`. The default model is `gpt-4o-mini`. If both keys are set, the tutor uses Groq.
-3. Restart the server and sign in. Open **AI tutor** from the workspace sidebar and submit a question.
+Edit [`public/links.js`](public/links.js) to configure job, WAEC, and service-directory links. Some entries use example URLs or show **Link pending** until a destination is configured.
 
-Keep keys in the server environment. The tutor sends the current question and up to six recent exchanges to the selected provider. The conversation stays in the current page session and can be cleared with New chat. AI requests can incur API charges.
+## Project structure
 
-## Configure the workspace service directory
+```text
+CivicTrack-Assignment/
+├── server.js               Express routes, authentication, and SQLite storage
+├── package.json            Node.js runtime requirements and start command
+├── package-lock.json       Locked npm dependencies
+├── public/
+│   ├── index.html          Public homepage
+│   ├── dashboard.html      Signed-in workspace
+│   ├── admin.html          Administrator view
+│   ├── app.js              Workspace rendering and API calls
+│   ├── links.js            Configurable links and service destinations
+│   └── workspace-services.js
+└── data/
+    └── portal.db           Created at runtime
+```
 
-Open `public/links.js` and put your application URLs under `services`. The directory is available after signing in via **Service directory** in the workspace. It filters services by account role. Students see education and youth services, teachers see teaching services, and commercial accounts see services such as transport, payment registration, business registration, and ports. Administrators can see the full directory.
+The frontend uses standard HTML, CSS, and JavaScript. Express 5 serves the web pages and JSON API. The backend uses Node’s built-in `node:sqlite` module. For the complaint flow, `POST /api/requests` creates the request and `POST /api/requests/:id/location` lets its owner attach coordinates to an existing complaint.
 
-Existing URLs are retained. For new services without URLs, selecting the card shows **Link pending** details. Information Hub opens CivicTrack’s resources when its URL is blank.
+## Verify the complaint flow
 
-Keep your existing `.env` and `data/` directory when updating an installation. Those hold your credentials and saved records.
+- Submit a complaint with location permission blocked. Confirm it appears under **My submitted requests**.
+- Try **Add current location** with access blocked. Reload the page and confirm the complaint is still there.
+- Allow location and retry. Confirm **View on map** appears on the complaint and in the admin portal.
+- Submit a birth certificate request and confirm it appears without a location action.
+
+## Existing installations
+
+Back up your `data/` directory before upgrading. Keep your existing `.env` and `data/portal.db` when replacing the source files. On startup, CivicTrack automatically adds nullable location columns to older databases and preserves saved requests.
+
+CivicTrack SL is an assignment prototype. It records birth certificate requests but does not issue certificates or submit applications to a government agency. The marketplace records orders but does not process payments.
