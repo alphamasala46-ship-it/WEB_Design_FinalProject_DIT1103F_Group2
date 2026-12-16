@@ -13,7 +13,7 @@ npm ci
 npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser. Choose **Sign in**, create an account, and select **Civic requests** in the workspace. CivicTrack creates its SQLite database on first run. An empty request list is expected on a fresh installation.
+Open [http://localhost:3000](http://localhost:3000) in your browser. Choose **Sign in**, create an account, and select **Civic requests** in the workspace. CivicTrack creates its SQLite database on first run. An empty request list is expected on a fresh installation..
 
 ## Submit and track a complaint
 
